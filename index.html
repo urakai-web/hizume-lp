@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- 公開時に外す -->
+<title>暮らしのタイプ診断｜樋爪住宅研究所</title>
+<meta name="description" content="5つの質問で、あなたの暮らしのタイプが分かります。石川県の建築設計事務所 樋爪住宅研究所。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e9;--paper:#fdfbf7;--sand:#e9dfd0;--accent:#8c6f4e;--ink:#3b332b;--sub:#756a5e;--line:#06a94d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.9;font-size:15px}
+main{max-width:480px;margin:0 auto;background:var(--bg);padding-bottom:96px;overflow:hidden}
+img{width:100%;display:block;object-fit:cover}
+h1,h2,h3{font-family:"Shippori Mincho",serif;font-weight:600;line-height:1.6;letter-spacing:.06em}
+h2{font-size:22px;text-align:center;margin-bottom:24px}
+.en{display:block;font-size:11px;letter-spacing:.24em;color:var(--accent);text-align:center;margin-bottom:8px}
+section{padding:64px 24px}
+.paper{background:var(--paper)}
+.center{text-align:center}
+.btn{display:block;width:100%;padding:16px;border:0;border-radius:999px;font:700 16px/1.5 "Zen Kaku Gothic New",sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:var(--accent);color:#fff}
+.btn.line{background:var(--line)}
+
+.hero{position:relative;height:88svh;min-height:520px}
+.hero>img{height:100%}
+.hero-text{position:absolute;inset:auto 0 0;padding:96px 24px 32px;color:#fff;background:linear-gradient(transparent,rgba(30,22,14,.72))}
+.hero h1{font-size:30px;margin-bottom:8px}
+.hero p{margin-bottom:20px}
+.logo{position:absolute;top:16px;left:16px;background:rgba(253,251,247,.92);padding:8px 14px;font:600 13px "Shippori Mincho",serif;letter-spacing:.1em}
+
+#quiz{scroll-margin-top:0}
+.card{background:var(--paper);border-radius:16px;padding:28px 20px}
+.progress{height:4px;background:var(--sand);border-radius:2px;margin-bottom:20px}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+.qnum{font-size:12px;color:var(--accent);letter-spacing:.2em;text-align:center}
+.card h3{text-align:center;font-size:18px;margin:4px 0 20px}
+.opt{display:block;width:100%;padding:14px 16px;margin-top:10px;background:var(--bg);border:1px solid var(--sand);border-radius:10px;font:500 15px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.opt:hover,.opt:focus-visible{border-color:var(--accent)}
+.textbtn{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:13px;cursor:pointer;margin-top:16px}
+.result img{border-radius:10px;aspect-ratio:4/3;margin:16px 0}
+.result .btn{margin-top:20px}
+.small{font-size:12px;color:var(--sub);line-height:1.8}
+
+.case{margin-bottom:40px}
+.case:last-child{margin-bottom:0}
+.case img{aspect-ratio:4/3;border-radius:4px}
+.case h3{font-size:17px;margin-top:14px}
+.tag{font-size:12px;color:var(--accent);letter-spacing:.08em}
+.case p{color:var(--sub);font-size:13px}
+
+.point{margin-top:32px}
+.point img{aspect-ratio:3/2;border-radius:4px;margin-bottom:14px}
+.point h3{font-size:17px}
+
+.float{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(253,251,247,.95);display:flex;gap:10px}
+.float .btn{padding:13px 8px;font-size:14px}
+footer{padding:32px 24px;text-align:center;font-size:12px;color:var(--sub)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <img src="https://hizume-archi.com/images/style/style-01.jpg" alt="オリーブの木が立つ中庭">
+  <div class="logo">樋爪住宅研究所</div>
+  <div class="hero-text">
+    <h1>敷地の声をきき、<br>未来をえがく。</h1>
+    <p>石川県で、あなたの暮らしに合う家づくりを。</p>
+    <a class="btn" href="#quiz">暮らしのタイプを診断する（約1分）</a>
+  </div>
+</header>
+
+<section id="quiz">
+  <span class="en">DIAGNOSIS</span>
+  <h2>暮らしのタイプ診断</h2>
+  <p class="center" style="margin-bottom:24px">どんな家に住みたいか、<br>まだ言葉にできなくても大丈夫。</p>
+  <div class="card" id="card" aria-live="polite"><noscript>診断にはJavaScriptが必要です。</noscript></div>
+</section>
+
+<section class="paper">
+  <span class="en">WORKS</span>
+  <h2>4つの暮らし</h2>
+  <div id="cases"></div>
+</section>
+
+<section>
+  <span class="en">OUR CONCEPT</span>
+  <h2>「作品」でも「商品」でもない、<br>あなたの暮らしを。</h2>
+  <div class="point">
+    <img src="https://hizume-archi.com/images/concept.jpg" alt="造作の階段とダイニング" loading="lazy">
+    <h3>その土地を読む</h3>
+    <p>世界に二つとして同じ土地はありません。土地の特徴を丁寧に読み取り、家の特長にしていきます。</p>
+  </div>
+  <div class="point">
+    <h3>打ち合わせはおよそ40回</h3>
+    <p>対話を重ねるほどに、未来の暮らしが形になっていきます。</p>
+  </div>
+  <div class="point">
+    <h3>職人の技を活かす</h3>
+    <p>地元の確かな腕を持つ職人とともに、細部までこだわってつくります。</p>
+  </div>
+</section>
+
+<section class="paper center">
+  <span class="en">MODEL HOUSE</span>
+  <h2>津幡展示場</h2>
+  <img id="tsubata" alt="津幡展示場" loading="lazy" style="aspect-ratio:4/3;margin-bottom:20px">
+  <p>写真では伝わらない空気を、<br>体感しに来ませんか。<br>常時見学できます（ご予約ください）。</p>
+  <p class="small" style="margin:12px 0 24px">石川県河北郡津幡町 ／ 参考価格 4,000万円〜</p>
+  <a class="btn line js-line">LINEで見学を予約する</a>
+</section>
+
+<section class="center">
+  <h2>まずは気軽に、<br>LINEでお話ししましょう。</h2>
+  <p style="margin-bottom:24px">土地のこと、時期のこと、<br>まだ何も決まっていなくても大丈夫です。</p>
+  <a class="btn line js-line">LINEで相談する</a>
+</section>
+
+<footer>
+  樋爪住宅研究所（石川県金沢市）<br>
+  <a href="https://hizume-archi.com/">公式ホームページ</a>
+</footer>
+</main>
+
+<nav class="float">
+  <a class="btn" href="#quiz">タイプ診断</a>
+  <a class="btn line js-line">LINEで相談</a>
+</nav>
+
+<script>
+// HPで使っている友だち追加リンク。LP専用の計測リンクを作ったら差し替える
+const LINE_URL = "https://line-harness.hizumejuutaku.workers.dev/r/HP";
+
+const CMS = "https://images.microcms-assets.io/assets/56c61c4582464204b9bf8f6d8028580c/";
+const photo = path => CMS + path + "?w=900&fm=webp";
+
+const TYPES = [
+  {name:"外とつながる暮らし", lead:"光と風、緑を身近に感じる毎日が似合うあなた。中庭や土間が、家の中と外をゆるやかにつなぎます。",
+   work:"中庭と土間のある平屋", area:"野々市市", img:"https://hizume-archi.com/images/style/style-01.jpg"},
+  {name:"好きに没頭する暮らし", lead:"趣味やこだわりの時間を大切にしたいあなた。自分だけの居場所がある家が、毎日を豊かにします。",
+   work:"おとなのこだわりのおうち", area:"金沢市", img:photo("efd5be85fef14437893b6a7baedb601d/DSC_0539.JPG")},
+  {name:"人が集まる暮らし", lead:"家族や友人と過ごす時間が何より大切なあなた。広いLDKに、みんなの居場所をつくります。",
+   work:"「在る、のみ」のおうち", area:"能美市", img:photo("e6fba9386ade4285b9c885f24712c183/IMG_1514.JPG")},
+  {name:"すっきり整う暮らし", lead:"静かで心地よい空間を求めるあなた。無駄のないつくりが、暮らしにゆとりを生みます。",
+   work:"ルミエール・リトリートのおうち", area:"金沢市", img:photo("1b9eecc320bc45f4ac1fab306279a360/DSCF7171.jpg")}
+];
+
+// scored: true の質問は、選択肢の順番がそのまま TYPES の順番
+const QUESTIONS = [
+  {q:"休日の理想の過ごし方は？", scored:true, a:["外の空気を感じてのんびり","趣味に夢中","みんなでわいわい","片づいた部屋でゆっくり"]},
+  {q:"一番こだわりたい場所は？", scored:true, a:["中庭・テラス・土間","書斎・アトリエ・ガレージ","リビング・ダイニング","収納・家事動線"]},
+  {q:"惹かれる雰囲気は？", scored:true, a:["緑と光があふれる","素材の味がある隠れ家","開放的で温かい","シンプルで落ち着いた"]},
+  {q:"土地はお持ちですか？", a:["持っている","探している","建て替えを考えている","これから考える"]},
+  {q:"いつ頃建てたいですか？", a:["1年以内","2〜3年以内","いつかは"]}
+];
+
+const card = document.getElementById("card");
+let answers = [];
+
+function el(tag, props, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+// 一番多い番号。同数ならQ1の答え
+function judge() {
+  const counts = [0,0,0,0];
+  answers.forEach((a, i) => { if (QUESTIONS[i].scored) counts[a]++; });
+  const max = Math.max(...counts);
+  return counts[answers[0]] === max ? answers[0] : counts.indexOf(max);
+}
+
+function showQuestion() {
+  const i = answers.length, item = QUESTIONS[i];
+  const bar = el("i");
+  bar.style.width = (i / QUESTIONS.length * 100) + "%";
+  card.replaceChildren(
+    el("div", {className:"progress"}, bar),
+    el("p", {className:"qnum"}, `Q${i+1} / ${QUESTIONS.length}`),
+    el("h3", {}, item.q),
+    ...item.a.map((text, n) => el("button", {type:"button", className:"opt", onclick: () => answer(n)}, text))
+  );
+  if (i > 0) card.append(el("div", {className:"center"},
+    el("button", {type:"button", className:"textbtn", onclick: () => { answers.pop(); showQuestion(); }}, "前の質問に戻る")));
+}
+
+function showResult() {
+  const t = TYPES[judge()];
+  card.replaceChildren(el("div", {className:"result center"},
+    el("p", {className:"qnum"}, "あなたのタイプは"),
+    el("h3", {}, t.name),
+    el("img", {src:t.img, alt:t.work}),
+    el("p", {}, t.lead),
+    el("p", {className:"small"}, `近いイメージの事例：${t.work}（${t.area}）`),
+    el("p", {style:"margin-top:16px"}, "ここからは対話で、あなただけの暮らしを形にしていきます。"),
+    el("a", {className:"btn line", href:LINE_URL}, "LINEで相談する"),
+    el("p", {className:"small", style:"margin-top:8px"}, "この画面のスクリーンショットを送っていただくと、お話がスムーズです。"),
+    el("button", {type:"button", className:"textbtn", onclick: () => { answers = []; showQuestion(); }}, "もう一度診断する")
+  ));
+}
+
+function answer(n) {
+  answers.push(n);
+  answers.length < QUESTIONS.length ? showQuestion() : showResult();
+  document.getElementById("quiz").scrollIntoView();
+}
+
+document.getElementById("cases").append(...TYPES.map(t => el("article", {className:"case"},
+  el("img", {src:t.img, alt:t.work, loading:"lazy"}),
+  el("h3", {}, t.name),
+  el("div", {className:"tag"}, `${t.work}（${t.area}）`)
+)));
+document.querySelectorAll(".js-line").forEach(a => a.href = LINE_URL);
+document.getElementById("tsubata").src = photo("82403f4175d347f28c7407fef6bd6687/DSC043891011.jpg");
+showQuestion();
+</script>
+</body>
+</html>
