@@ -116,15 +116,6 @@ footer a{color:inherit}
   </div>
 </section>
 
-<section class="paper center">
-  <span class="en">MODEL HOUSE</span>
-  <h2>津幡展示場</h2>
-  <img id="tsubata" alt="津幡展示場" loading="lazy" style="aspect-ratio:4/3;margin-bottom:20px">
-  <p>写真では伝わらない空気を、<br>体感しに来ませんか。<br>常時見学できます（ご予約ください）。</p>
-  <p class="small" style="margin:12px 0 24px">石川県河北郡津幡町 ／ 参考価格 4,000万円〜</p>
-  <a class="btn line js-line">LINEで見学を予約する</a>
-</section>
-
 <section class="center">
   <h2>まずは気軽に、<br>LINEでお話ししましょう。</h2>
   <p style="margin-bottom:24px">土地のこと、時期のこと、<br>まだ何も決まっていなくても大丈夫です。</p>
@@ -227,7 +218,6 @@ document.getElementById("cases").append(...TYPES.map(t => el("article", {classNa
   el("div", {className:"tag"}, `${t.work}（${t.area}）`)
 )));
 document.querySelectorAll(".js-line").forEach(a => a.href = LINE_URL);
-document.getElementById("tsubata").src = photo("82403f4175d347f28c7407fef6bd6687/DSC043891011.jpg");
 showQuestion();
 </script>
 </body>
