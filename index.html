@@ -134,20 +134,20 @@ footer a{color:inherit}
 </nav>
 
 <script>
-// LP専用の友だち追加リンク（HPとは別に計測）
+// LPの友だち追加リンク。診断後は末尾に -a〜-d を付けてタイプ別にする
 const LINE_URL = "https://line-harness.hizumejuutaku.workers.dev/r/sns-lp";
 
 const CMS = "https://images.microcms-assets.io/assets/56c61c4582464204b9bf8f6d8028580c/";
 const photo = path => CMS + path + "?w=900&fm=webp";
 
 const TYPES = [
-  {name:"外とつながる暮らし", lead:"光と風、緑を身近に感じる毎日が似合うあなた。中庭や土間が、家の中と外をゆるやかにつなぎます。",
+  {key:"a", name:"外とつながる暮らし", lead:"光と風、緑を身近に感じる毎日が似合うあなた。中庭や土間が、家の中と外をゆるやかにつなぎます。",
    work:"中庭と土間のある平屋", area:"野々市市", img:"https://hizume-archi.com/images/style/style-01.jpg"},
-  {name:"好きに没頭する暮らし", lead:"趣味やこだわりの時間を大切にしたいあなた。自分だけの居場所がある家が、毎日を豊かにします。",
+  {key:"b", name:"好きに没頭する暮らし", lead:"趣味やこだわりの時間を大切にしたいあなた。自分だけの居場所がある家が、毎日を豊かにします。",
    work:"おとなのこだわりのおうち", area:"金沢市", img:photo("efd5be85fef14437893b6a7baedb601d/DSC_0539.JPG")},
-  {name:"人が集まる暮らし", lead:"家族や友人と過ごす時間が何より大切なあなた。広いLDKに、みんなの居場所をつくります。",
+  {key:"c", name:"人が集まる暮らし", lead:"家族や友人と過ごす時間が何より大切なあなた。広いLDKに、みんなの居場所をつくります。",
    work:"「在る、のみ」のおうち", area:"能美市", img:photo("e6fba9386ade4285b9c885f24712c183/IMG_1514.JPG")},
-  {name:"すっきり整う暮らし", lead:"静かで心地よい空間を求めるあなた。無駄のないつくりが、暮らしにゆとりを生みます。",
+  {key:"d", name:"すっきり整う暮らし", lead:"静かで心地よい空間を求めるあなた。無駄のないつくりが、暮らしにゆとりを生みます。",
    work:"ルミエール・リトリートのおうち", area:"金沢市", img:photo("1b9eecc320bc45f4ac1fab306279a360/DSCF7171.jpg")}
 ];
 
@@ -159,6 +159,8 @@ const QUESTIONS = [
 ];
 
 const card = document.getElementById("card");
+// 診断結果が出たら、画面下などのLINEボタンも同じタイプのリンクにする
+const setLineLinks = url => document.querySelectorAll(".js-line").forEach(a => a.href = url);
 let answers = [];
 
 function el(tag, props, ...children) {
@@ -191,6 +193,7 @@ function showQuestion() {
 
 function showResult() {
   const t = TYPES[judge()];
+  const url = `${LINE_URL}-${t.key}`;
   card.replaceChildren(el("div", {className:"result center"},
     el("p", {className:"qnum"}, "あなたのタイプは"),
     el("h3", {}, t.name),
@@ -198,10 +201,10 @@ function showResult() {
     el("p", {}, t.lead),
     el("p", {className:"small"}, `近いイメージの事例：${t.work}（${t.area}）`),
     el("p", {style:"margin-top:16px"}, "ここからは対話で、あなただけの暮らしを形にしていきます。"),
-    el("a", {className:"btn line", href:LINE_URL}, "LINEで相談する"),
-    el("p", {className:"small", style:"margin-top:8px"}, "この画面のスクリーンショットを送っていただくと、お話がスムーズです。"),
-    el("button", {type:"button", className:"textbtn", onclick: () => { answers = []; showQuestion(); }}, "もう一度診断する")
+    el("a", {className:"btn line", href:url}, "LINEで相談する"),
+    el("button", {type:"button", className:"textbtn", onclick: () => { answers = []; setLineLinks(LINE_URL); showQuestion(); }}, "もう一度診断する")
   ));
+  setLineLinks(url);
 }
 
 function answer(n) {
@@ -215,7 +218,7 @@ document.getElementById("cases").append(...TYPES.map(t => el("article", {classNa
   el("h3", {}, t.name),
   el("div", {className:"tag"}, `${t.work}（${t.area}）`)
 )));
-document.querySelectorAll(".js-line").forEach(a => a.href = LINE_URL);
+setLineLinks(LINE_URL);
 showQuestion();
 </script>
 </body>
